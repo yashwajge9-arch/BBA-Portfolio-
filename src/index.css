@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #111827;
+    background-color: #0a3d91;
+    user-select: none;
+    transition: background-color 500ms ease-out, color 500ms ease-out;
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark #root {
+    color: #f5f5f7;
+    background-color: #040b1f;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.selectable-text {
+  user-select: text;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mac-window-shadow {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(10, 61, 145, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.dark .mac-window-shadow {
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52), 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.11);
+}
+
+.mac-glass-widget {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 42px rgba(10, 42, 102, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .mac-glass-widget {
+  background: rgba(28, 28, 30, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.mac-glass-menubar {
+  background: rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.dark .mac-glass-menubar {
+  background: rgba(12, 18, 36, 0.48);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mac-glass-dock {
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  box-shadow: 0 16px 40px rgba(6, 32, 82, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+.dark .mac-glass-dock {
+  background: rgba(24, 24, 28, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.mac-control-center {
+  background: rgba(244, 247, 252, 0.68);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: 0 22px 54px rgba(8, 30, 74, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.dark .mac-control-center {
+  background: rgba(28, 30, 38, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.mac-cc-card {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 8px rgba(10, 40, 95, 0.05);
+}
+
+.dark .mac-cc-card {
+  background: rgba(44, 46, 56, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+.desktop-label-shadow {
+  text-shadow: 0 1px 3px rgba(5, 25, 65, 0.65), 0 0 8px rgba(5, 25, 65, 0.35);
+}
+
+/* Custom sleek macOS scrollbars */
+.mac-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mac-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mac-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+}
+
+.dark .mac-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.mac-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+.dark .mac-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes wallpaperWaveA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3.5%, -2.5%, 0) scale(1.06) rotate(4deg);
+  }
+}
+
+@keyframes wallpaperWaveB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08) rotate(-5deg);
+  }
+}
+
+@keyframes wallpaperWaveC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 4%, 0) scale(1.05);
+  }
+}
+
+.animate-wave-a {
+  animation: wallpaperWaveA 18s ease-in-out infinite;
+}
+
+.animate-wave-b {
+  animation: wallpaperWaveB 22s ease-in-out infinite;
+}
+
+.animate-wave-c {
+  animation: wallpaperWaveC 26s ease-in-out infinite;
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eqBar 0.9s ease-in-out infinite;
+}
+
+.animate-eq-2 {
+  animation: eqBar 0.7s ease-in-out 0.18s infinite;
+}
+
+.animate-eq-3 {
+  animation: eqBar 1.05s ease-in-out 0.34s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-a,
+  .animate-wave-b,
+  .animate-wave-c,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
+    animation: none;
+  }
+}
